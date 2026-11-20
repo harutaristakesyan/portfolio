@@ -12,7 +12,7 @@ import { site } from "@/data/site";
     <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" />
   </div>
   <div class="field">
-    <label for="cf-message">What do you need?</label>
+    <label for="cf-message">Your message</label>
     <textarea id="cf-message" name="message" rows="6" required maxlength="5000"></textarea>
   </div>
   <!-- Honeypot: hidden from people, filled by bots. The API acknowledges and drops it. -->
@@ -21,7 +21,7 @@ import { site } from "@/data/site";
     <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
   </div>
   <div class="actions">
-    <button class="btn" type="submit">Send</button>
+    <button class="btn" type="submit">Send message</button>
     <p class="muted small">
       Or email <a href={`mailto:${site.email}`}>{site.email}</a>
     </p>
@@ -53,7 +53,7 @@ import { site } from "@/data/site";
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         form.reset();
-        say("Thanks — I'll reply within one business day.", "ok");
+        say("Thanks, your message has been sent.", "ok");
       } catch {
         say("Could not send. Please email me directly.", "error");
       } finally {

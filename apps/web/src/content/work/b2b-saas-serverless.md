@@ -5,7 +5,7 @@ role: Engineering lead
 period: 2025 — 2026
 duration: 14 months
 stack: [TypeScript, AWS Lambda, Aurora Serverless v2, Cognito, S3, SES, SST, React]
-order: 2
+order: 6
 diagram:
   caption: Request path and tenancy
   nodes:

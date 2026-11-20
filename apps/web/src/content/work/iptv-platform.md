@@ -5,7 +5,7 @@ role: Lead engineer
 period: Feb 2023 — Feb 2024
 duration: 12 months
 stack: [Micronaut, Java, React, React Native, Node.js, Astro, MongoDB, PostgreSQL]
-order: 4
+order: 9
 diagram:
   caption: Clients, entitlements and crypto confirmations
   nodes:

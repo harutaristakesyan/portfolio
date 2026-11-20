@@ -23,7 +23,7 @@ const { title, summary, role, period, duration, stack, diagram } = entry.data;
         <dl class="case-meta">
           <div><dt>Role</dt><dd>{role}</dd></div>
           <div><dt>When</dt><dd>{period}</dd></div>
-          <div><dt>Duration</dt><dd>{duration}</dd></div>
+          {duration && <div><dt>Duration</dt><dd>{duration}</dd></div>}
           <div><dt>Stack</dt><dd>{stack.join(" · ")}</dd></div>
         </dl>
       </div>
@@ -32,8 +32,8 @@ const { title, summary, role, period, duration, stack, diagram } = entry.data;
     <div class="wrap narrow prose">
       <Content />
       <p class="case-cta">
-        <a class="btn" href="/#contact">Discuss a similar project</a>
-        <a class="mono" href="/#work">all write-ups →</a>
+        <a class="btn" href="/#contact">Get in touch</a>
+        <a class="mono" href="/#work">All case studies</a>
       </p>
     </div>
   </article>

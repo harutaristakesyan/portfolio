@@ -5,7 +5,7 @@ role: Full-stack engineer
 period: Sep 2024 — May 2025
 duration: 9 months
 stack: [Next.js, Micronaut 4, MongoDB, Firebase Auth, Stripe, Twilio, GCP]
-order: 3
+order: 8
 diagram:
   caption: Loads, payments and notifications
   nodes:

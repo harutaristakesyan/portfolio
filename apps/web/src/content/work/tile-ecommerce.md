@@ -5,7 +5,7 @@ role: Full-stack engineer
 period: May 2023 — Oct 2023
 duration: 6 months
 stack: [Spring Boot, Java, React, Astro, MongoDB, Docker, NGINX, Portainer]
-order: 5
+order: 10
 diagram:
   caption: Storefront, admin and a single-server deployment
   nodes:

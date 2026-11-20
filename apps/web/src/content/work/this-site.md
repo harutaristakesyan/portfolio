@@ -5,7 +5,7 @@ role: Everything
 period: Nov 2026
 duration: one weekend
 stack: [Astro, TypeScript, S3, CloudFront, Lambda, API Gateway, SES, AWS CDK, GitHub Actions]
-order: 6
+order: 11
 diagram:
   caption: harut.dev — request path and deploy path
   nodes:
@@ -29,7 +29,7 @@ diagram:
 
 ## Why it is here
 
-A portfolio claims things. This page is the one claim you can check: the repository is public at [github.com/harutaristakesyan/portfolio](https://github.com/harutaristakesyan/portfolio), the infrastructure is code, and the tests run on every push.
+I built and operate this portfolio. The [public repository](https://github.com/harutaristakesyan/portfolio) includes the site, its infrastructure and the tests that run before deployment.
 
 ## What it is
 

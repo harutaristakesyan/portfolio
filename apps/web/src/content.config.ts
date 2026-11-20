@@ -25,7 +25,7 @@ const work = defineCollection({
     summary: z.string().max(220),
     role: z.string(),
     period: z.string(),
-    duration: z.string(),
+    duration: z.string().optional(),
     stack: z.array(z.string()).min(1),
     /** Lower comes first on the home page. */
     order: z.number().int(),

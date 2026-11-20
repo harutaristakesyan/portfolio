@@ -38,7 +38,11 @@ test("no client, product or template names leak into the HTML", () => {
     /vercel/i,
     /\bTWY\b/,
     /\bGilt\b/,
-    /Thaler/,
+    /Thaler/i,
+    /\bKanikum\b/i,
+    /\bEUcars\b/i,
+    /\bGetproductized\b/i,
+    /\bgmg-platform\b/i,
   ];
   for (const file of walk(dist).filter((f) => f.endsWith(".html"))) {
     const html = readFileSync(file, "utf8");

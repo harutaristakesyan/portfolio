@@ -1,9 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import ContactForm from "@/components/ContactForm.astro";
-import StatusLine from "@/components/StatusLine.astro";
 import WorkCard from "@/components/WorkCard.astro";
-import { artefacts, experience, hero, ownProducts, site, stack } from "@/data/site";
+import { experience, javaSample, redeliveryTest, site, stack } from "@/data/site";
 import Base from "@/layouts/Base.astro";
 
 const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
@@ -11,115 +10,69 @@ const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.
 
 <Base>
   <section class="hero">
-    <div class="wrap">
-      <p class="label">{site.name} · {site.location} · UTC+4</p>
-      <h1>{hero.who}</h1>
-      <p class="lead">{hero.now}</p>
-      <div class="cta-row">
-        <a class="btn" href="#contact">Start a conversation</a>
-        <a class="btn btn-ghost" href={site.cv} download>Download CV</a>
-        <a class="btn btn-ghost" href={site.github} rel="me noopener" target="_blank">GitHub</a>
-        <a class="btn btn-ghost" href={site.linkedin} rel="me noopener" target="_blank">LinkedIn</a>
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <p class="byline">Lead Software Engineer</p>
+        <h1>{site.name}</h1>
+        <p class="lead">I build Java services and event-driven backends on AWS. At EPAM, I lead the work from system design through release and production support.</p>
+        <p class="location">{site.location} <span aria-hidden="true">/</span> UTC+4</p>
+        <div class="cta-row">
+          <a class="btn" href={site.cv} download="Harut-Aristakesyan-CV.pdf">Download CV</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        </div>
       </div>
-      <StatusLine />
+      <article class="sample">
+        <div class="sample-top"><span>Java / Kafka</span><a href={javaSample}>GitHub repository ↗</a></div>
+        <h2>What happens when Kafka delivers twice?</h2>
+        <p>In my reference service, new evidence reopens a closed case. The same evidence can arrive again.</p>
+        <ol class="trace">
+          <li><span>First delivery</span><strong>Case reopened</strong></li>
+          <li><span>Same event ID</span><strong>Duplicate ignored</strong></li>
+        </ol>
+        <a class="sample-source" href={redeliveryTest}>Read the integration test ↗</a>
+      </article>
     </div>
   </section>
 
   <section id="work" class="section">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Work</h2>
-        <span class="mono">{String(work.length).padStart(2, "0")} write-ups · architecture · failure modes · decisions</span>
-      </div>
-      <ol class="work-list">
-        {work.map((entry, i) => <WorkCard entry={entry} index={i + 1} />)}
-      </ol>
-      <ul class="own-products">
-        {
-          ownProducts.map((p) => (
-            <li>
-              <strong>{p.title}</strong>
-              {p.text}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <section id="how" class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>How I work</h2>
-        <span class="mono">the actual artefacts, not principles</span>
-      </div>
-      <div class="artefacts">
-        {
-          artefacts.map((a) => (
-            <article class="artefact">
-              <header>
-                <span>{a.title}</span>
-                <span>{a.meta}</span>
-              </header>
-              <pre set:html={a.body} />
-            </article>
-          ))
-        }
-      </div>
+      <div class="section-head"><h2>Selected engineering work</h2></div>
+      <ul class="work-list">{work.slice(0, 5).map((entry) => <WorkCard entry={entry} />)}</ul>
+      <details class="more-work">
+        <summary>More case studies ({work.length - 5})</summary>
+        <ul class="work-list">{work.slice(5).map((entry) => <WorkCard entry={entry} />)}</ul>
+      </details>
     </div>
   </section>
 
   <section id="experience" class="section">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Experience</h2>
-        <span class="mono">2019 — now</span>
-      </div>
+      <div class="section-head"><h2>Experience</h2><a class="mono" href={site.linkedin}>LinkedIn ↗</a></div>
       <ol class="timeline">
-        {
-          experience.map((job) => (
-            <li>
-              <span class="when">{job.period}</span>
-              <h3 class="role">
-                {job.role} <span>· {job.company}</span>
-              </h3>
-              <p>{job.summary}</p>
-            </li>
-          ))
-        }
+        {experience.map((job) => (
+          <li>
+            <span class="when">{job.period}</span>
+            <h3 class="role">{job.role} <span>· {job.company}</span></h3>
+            <p>{job.summary}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
 
-  <section class="section">
+  <section id="how" class="section">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Stack</h2>
-        <span class="mono">what I reach for, in order</span>
-      </div>
+      <div class="section-head"><h2>Technical skills</h2></div>
       <dl class="stack">
-        {
-          stack.map((g) => (
-            <div>
-              <dt>{g.group}</dt>
-              <dd>{g.items.join(" · ")}</dd>
-            </div>
-          ))
-        }
+        {stack.map((g) => <div><dt>{g.group}</dt><dd>{g.items}</dd></div>)}
       </dl>
     </div>
   </section>
 
   <section id="contact" class="section">
     <div class="wrap narrow">
-      <div class="section-head">
-        <h2>Contact</h2>
-        <span class="mono">reply within one business day</span>
-      </div>
-      <p class="muted">
-        Tell me what you are building and what is getting in the way. You get questions or a first
-        plan back, not a sales call.
-      </p>
+      <div class="section-head"><h2>Get in touch</h2></div>
+      <p class="muted">Hiring for a senior backend or hands-on lead role? Send me the role and a little about the system your team is building. Project enquiries are welcome too.</p>
       <ContactForm />
     </div>
   </section>

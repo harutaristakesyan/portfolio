@@ -1,20 +1,18 @@
 ---
 import type { CollectionEntry } from "astro:content";
-
 interface Props {
   entry: CollectionEntry<"work">;
-  index: number;
 }
-
-const { entry, index } = Astro.props;
-const { title, summary, period, stack } = entry.data;
+const { entry } = Astro.props;
+const { title, summary, stack } = entry.data;
 ---
-
 <li>
   <a href={`/work/${entry.id}`}>
-    <span class="index">{String(index).padStart(2, "0")}</span>
-    <h3>{title}</h3>
-    <p class="summary">{summary}</p>
-    <span class="meta">{period}<br />{stack.slice(0, 3).join(" · ")}</span>
+    <div>
+      <h3>{title}</h3>
+      <p class="summary">{summary}</p>
+      <span class="meta">{stack.slice(0, 3).join(" / ")}</span>
+    </div>
+    <span aria-hidden="true" class="case-arrow">↗</span>
   </a>
 </li>
